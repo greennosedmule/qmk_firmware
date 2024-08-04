@@ -54,11 +54,11 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 // | LCtrl  |   A    |   S    |   D    |   F    |   G    |-------. ,-------|   H    |   J    |   K    |   L    |   ;    |   '    |
     KC_LCTL, KC_A,    KC_S,    KC_D,    KC_F,    KC_G,                      KC_H,    KC_J,    KC_K,    KC_L,    KC_SCLN, KC_QUOT,
 // |--------+--------+--------+--------+--------+--------| Mute  | |       |--------+--------+--------+--------+--------+--------|
-// | LShift |   Z    |   X    |   C    |   V    |   B    |-------| |-------|   N    |   M    |   ,    |   .    |   /    | Raise |
-    KC_LSFT, KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,    KC_MUTE,  KC_NO,  KC_N,    KC_M,    KC_COMM, KC_DOT,  KC_SLSH, ,
+// | LShift |   Z    |   X    |   C    |   V    |   B    |-------| |-------|   N    |   M    |   ,    |   .    |   /    | Shift  |
+    KC_LSFT, KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,    KC_MUTE,  KC_NO,  KC_N,    KC_M,    KC_COMM, KC_DOT,  KC_SLSH, KC_RSFT,
 // `----------------------------------------------------/       /   \       \----------------------------------------------------'
-//               |  LAlt  |  LGUI  | Space  |        | / LOWER /     \ Enter \ |  Bspc  |  Del   | LOWER  |        |
-                  KC_LALT, KC_LGUI, KC_SPC,  _______, TL_LOWR,         TL_UPPR,  KC_BSPC, KC_DEL,  TL_LOWR, _______
+//               |  LAlt  |  LGUI  | Space  | Shift  | / LOWER /     \ RAISE \ | Shift  |  Bspc  |  Del   | LOWER  |
+                  KC_LALT, KC_LGUI, KC_SPC,  KC_LSFT, TL_LOWR,         TL_UPPR, KC_RSFT, KC_BSPC, KC_DEL,  TL_LOWR
 //               `-----------------------------------'-------'         '-------'-----------------------------------'
 ),
 

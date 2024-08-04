@@ -33,13 +33,10 @@ static void oled_print_layout(void) {
     // Print current mode
     oled_write_ln_P(PSTR("LYOUT"), false);
     switch (get_highest_layer(default_layer_state)) {
-        case 0: // _BASE
-            oled_write_ln_P(PSTR("UNSET"), true);
-            break;
-        case 1: // _QWERTY
+        case 0: // _QWERTY
             oled_write_ln_P(PSTR("Qwert"), false);
             break;
-        case 2: // _COLEMAK_DHM
+        case 1: // _COLEMAK_DHM
             oled_write_ln_P(PSTR("CmkDH"), false);
             break;
         default:
@@ -52,18 +49,17 @@ static void oled_print_layer(void) {
     // Print current layer
     oled_write_ln_P(PSTR("LAYER"), false);
     switch (get_highest_layer(layer_state)) {
-        case 0: // _BASE
-        case 1: // _QWERTY
-        case 2: // _COLEMAK_DHM
+        case 0: // _QWERTY
+        case 1: // _COLEMAK_DHM
             oled_write_ln_P(PSTR("Base "), false);
             break;
-        case 3:
+        case 2:
             oled_write_ln_P(PSTR("Lower"), true);
             break;
-        case 4:
+        case 3:
             oled_write_ln_P(PSTR("Raise"), true);
             break;
-        case 5:
+        case 4:
             oled_write_ln_P(PSTR("Adjst"), true);
             break;
         default:
