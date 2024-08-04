@@ -36,8 +36,9 @@ enum custom_layers {
     _ADJUST
 };
 
-//Default keymap. This can be changed in Via. Use oled.c to change beavior that Via cannot change.
+// Default keymap. This can be changed in Via. Use oled.c to change beavior that Via cannot change.
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
+
 
 /*
  * QWERTY
@@ -54,10 +55,10 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     KC_LCTL, KC_A,    KC_S,    KC_D,    KC_F,    KC_G,                      KC_H,    KC_J,    KC_K,    KC_L,    KC_SCLN, KC_QUOT,
 // |--------+--------+--------+--------+--------+--------| Mute  | |       |--------+--------+--------+--------+--------+--------|
 // | LShift |   Z    |   X    |   C    |   V    |   B    |-------| |-------|   N    |   M    |   ,    |   .    |   /    | Raise |
-    KC_LSFT, KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,    KC_MUTE,  KC_NO,  KC_N,    KC_M,    KC_COMM, KC_DOT,  KC_SLSH, TL_UPPR,
+    KC_LSFT, KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,    KC_MUTE,  KC_NO,  KC_N,    KC_M,    KC_COMM, KC_DOT,  KC_SLSH, ,
 // `----------------------------------------------------/       /   \       \----------------------------------------------------'
-//               |        |  LAlt  |  LGUI  | Space  | / LOWER /     \ Enter \ |  Bspc  |  Del   | LOWER  |        |
-                  _______, KC_LALT, KC_LGUI, KC_SPC,  TL_LOWR,         KC_ENT,  KC_BSPC, KC_DEL,  TL_LOWR, _______
+//               |  LAlt  |  LGUI  | Space  |        | / LOWER /     \ Enter \ |  Bspc  |  Del   | LOWER  |        |
+                  KC_LALT, KC_LGUI, KC_SPC,  _______, TL_LOWR,         TL_UPPR,  KC_BSPC, KC_DEL,  TL_LOWR, _______
 //               `-----------------------------------'-------'         '-------'-----------------------------------'
 ),
 
@@ -66,20 +67,20 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
  */
 [_COLEMAK] = LAYOUT(
 // ,-----------------------------------------------------.                 ,-----------------------------------------------------.
-// | Esc/`  |   1    |   2    |   3    |   4    |   5    |                 |   6    |   7    |   8    |   9    |   0    |   -    |
-    QK_GESC, KC_1,    KC_2,    KC_3,    KC_4,    KC_5,                      KC_6,    KC_7,    KC_8,    KC_9,    KC_0,    KC_MINS,
+// |        |        |        |        |        |        |                 |        |        |        |        |        |        |
+    _______, _______, _______, _______, _______, _______,                   _______, _______, _______, _______, _______, _______,
 // |--------+--------+--------+--------+--------+--------|                 |--------+--------+--------+--------+--------+--------|
-// |  Tab   |   Q    |   W    |   F    |   P    |   B    |                 |   J    |   L    |   U    |   Y    |   ;    |   \    |
-    KC_TAB,  KC_Q,    KC_W,    KC_F,    KC_P,    KC_B,                      KC_J,    KC_L,    KC_U,    KC_Y,    KC_SCLN, KC_BSLS,
+// |        |   Q    |   W    |   F    |   P    |   B    |                 |   J    |   L    |   U    |   Y    |   ;    |        |
+    _______, KC_Q,    KC_W,    KC_F,    KC_P,    KC_B,                      KC_J,    KC_L,    KC_U,    KC_Y,    KC_SCLN, _______,
 // |--------+--------+--------+--------+--------+--------|                 |--------+--------+--------+--------+--------+--------|
-// | LCtrl  |   A    |   R    |   S    |   T    |   G    |-------. ,-------|   M    |   N    |   E    |   I    |   O    |   '    |
-    KC_LCTL, KC_A,    KC_R,    KC_S,    KC_T,    KC_G,                      KC_M,    KC_N,    KC_E,    KC_I,    KC_O,    KC_QUOT,
-// |--------+--------+--------+--------+--------+--------| Mute  | |       |--------+--------+--------+--------+--------+--------|
-// | LShift |   Z    |   X    |   C    |   D    |   V    |-------| |-------|   K    |   H    |   ,    |   .    |   /    | Raise  |
-    KC_LSFT, KC_Z,    KC_X,    KC_C,    KC_D,    KC_V,    KC_MUTE,  KC_NO,  KC_K,    KC_H,    KC_COMM, KC_DOT,  KC_SLSH, TL_UPPR,
+// |        |   A    |   R    |   S    |   T    |   G    |-------. ,-------|   M    |   N    |   E    |   I    |   O    |        |
+    _______, KC_A,    KC_R,    KC_S,    KC_T,    KC_G,                      KC_M,    KC_N,    KC_E,    KC_I,    KC_O,    _______,
+// |--------+--------+--------+--------+--------+--------|       | |       |--------+--------+--------+--------+--------+--------|
+// |        |   Z    |   X    |   C    |   D    |   V    |-------| |-------|   K    |   H    |   ,    |   .    |   /    |        |
+    _______, KC_Z,    KC_X,    KC_C,    KC_D,    KC_V,    _______,  _______,KC_K,    KC_H,    KC_COMM, KC_DOT,  KC_SLSH, _______,
 // `----------------------------------------------------/       /   \       \----------------------------------------------------'
-//               |        |  LAlt  |  LGUI  | Space  | / LOWER /     \ Enter \ |  Bspc  |  Del   | LOWER  |        |
-                  _______, KC_LALT, KC_LGUI, KC_SPC,  TL_LOWR,         KC_ENT,  KC_BSPC, KC_DEL,  TL_LOWR, _______
+//               |        |        |        |        | /       /     \       \ |        |        |        |        |
+                  _______, _______, _______, _______,  _______,        _______, _______, _______, _______, _______
 //               `-----------------------------------'-------'         '-------'-----------------------------------'
 ),
 
@@ -136,7 +137,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     QK_BOOT, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,                   XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
 // |--------+--------+--------+--------+--------+--------|                 |--------+--------+--------+--------+--------+--------|
 // | CYCLE  |        |        |        |        |        |                 |        |        |        |        |        |        |
-    CYCLE_F, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,                   XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
+    CYCLE_F, CYCLE_B, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,                   XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
 // |--------+--------+--------+--------+--------+--------|                 |--------+--------+--------+--------+--------+--------|
 // |        |        | MACWIN |        |        |        |-------. ,-------|        |        |        |        |        |        |
     XXXXXXX, XXXXXXX, CG_TOGG, XXXXXXX, XXXXXXX, XXXXXXX,                   XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
@@ -162,7 +163,11 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
             set_single_persistent_default_layer((get_highest_layer(default_layer_state)+1) % BASE_LAYERS);
             break;
         case CYCLE_B:
-            set_single_persistent_default_layer((get_highest_layer(default_layer_state)-1) % BASE_LAYERS);
+            if (get_highest_layer(default_layer_state) == 0) {
+                set_single_persistent_default_layer(BASE_LAYERS - 1);
+            } else {
+                set_single_persistent_default_layer(get_highest_layer(default_layer_state)-1);
+            }
             break;
     }
 

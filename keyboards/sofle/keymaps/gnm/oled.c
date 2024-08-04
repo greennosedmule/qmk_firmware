@@ -29,41 +29,68 @@ static void render_logo(void) {
     oled_write_P(qmk_logo, false);
 }
 
-static void print_status_narrow(void) {
+static void oled_print_layout(void) {
     // Print current mode
-    oled_write_P(PSTR("\n\n"), false);
-
+    oled_write_ln_P(PSTR("LYOUT"), false);
     switch (get_highest_layer(default_layer_state)) {
-        case 0: // _QWERTY
-            oled_write_ln_P(PSTR("Qwrt\n"), false);
+        case 0: // _BASE
+            oled_write_ln_P(PSTR("UNSET"), true);
             break;
-        case 1: // _COLEMAK
-            oled_write_ln_P(PSTR("Clmk\n"), false);
+        case 1: // _QWERTY
+            oled_write_ln_P(PSTR("Qwert"), false);
+            break;
+        case 2: // _COLEMAK_DHM
+            oled_write_ln_P(PSTR("CmkDH"), false);
             break;
         default:
-            oled_write_P(PSTR("Mod"), false);
+            oled_write_ln_P(PSTR("Undef"), true);
             break;
     }
-    oled_write_P(PSTR("\n\n"), false);
+}
+
+static void oled_print_layer(void) {
     // Print current layer
     oled_write_ln_P(PSTR("LAYER"), false);
     switch (get_highest_layer(layer_state)) {
-        case 0: // _QWERTY
-        case 1: // _COLEMAK
-            oled_write_P(PSTR("Base\n"), false);
-            break;
-        case 2:
-            oled_write_P(PSTR("Lower"), false);
+        case 0: // _BASE
+        case 1: // _QWERTY
+        case 2: // _COLEMAK_DHM
+            oled_write_ln_P(PSTR("Base "), false);
             break;
         case 3:
-            oled_write_P(PSTR("Raise"), false);
+            oled_write_ln_P(PSTR("Lower"), true);
+            break;
+        case 4:
+            oled_write_ln_P(PSTR("Raise"), true);
+            break;
+        case 5:
+            oled_write_ln_P(PSTR("Adjst"), true);
             break;
         default:
-            oled_write_ln_P(PSTR("Undef"), false);
+            oled_write_ln_P(PSTR("Undef"), true);
     }
-    oled_write_P(PSTR("\n\n"), false);
+}
+
+
+static void oled_print_caps_state(void) {
+    // Print caps state
+    oled_write_ln_P(PSTR("CAPS\n"), false);
     led_t led_usb_state = host_keyboard_led_state();
-    oled_write_ln_P(PSTR("CPSLK"), led_usb_state.caps_lock);
+    if (is_caps_word_on()) {
+        oled_write_ln_P(PSTR("Word"), true);
+    } else if (led_usb_state.caps_lock) {
+        oled_write_ln_P(PSTR("On"), true);
+    } else {
+        oled_write_ln_P(PSTR("Off"), false);
+    }
+}
+
+static void oled_print_status_narrow(void) {
+    oled_print_layout();
+    oled_write_ln(PSTR("\n"), false);
+    oled_print_layer();
+    oled_write_ln(PSTR("\n"), false);
+    oled_print_caps_state();
 }
 
 oled_rotation_t oled_init_user(oled_rotation_t rotation) {
@@ -75,7 +102,7 @@ oled_rotation_t oled_init_user(oled_rotation_t rotation) {
 
 bool oled_task_user(void) {
     if (is_keyboard_master()) {
-        print_status_narrow();
+        oled_print_status_narrow();
     } else {
         render_logo();
     }
